@@ -17,6 +17,14 @@ export default defineConfig(({ mode }) => {
       port: Number(envVars.VITE_APP_PORT || 3000),
       // open the browser
       open: true,
+      proxy: {
+        // Proxy AI requests to the NEW LOCAL backend
+        '/api/ai': {
+          target: 'http://localhost:3015', // UPDATED target
+          changeOrigin: true,
+          rewrite: (path) => path.replace(/^\/api\/ai/, '') // remove /api/ai prefix
+        }
+      }
     },
     // We need to specify the envDir since now there are no
     //more located in parallel with the vite.config.ts file but in parent dir

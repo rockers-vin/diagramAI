@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ES2016",                     // Target modern ECMAScript features
+    "module": "CommonJS",                 // Use CommonJS modules (standard Node.js)
+    "outDir": "./dist",                   // Output directory for compiled JS (optional)
+    "rootDir": "./",                   // Specify root directory of source files
+    "strict": true,                      // Enable all strict type-checking options
+    "esModuleInterop": true,             // Enables compatibility with CommonJS modules
+    "skipLibCheck": true,                // Skip type checking of declaration files
+    "forceConsistentCasingInFileNames": true // Disallow inconsistently-cased references
+  },
+  "include": ["server.ts"],             // Files to include in compilation
+  "exclude": ["node_modules"]           // Folders to exclude
+} 

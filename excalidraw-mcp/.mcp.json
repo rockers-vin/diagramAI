@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "excalidraw": {
+      "command": "node",
+      "args": ["/Users/vinodn/code/DiagramAI/excalidraw/excalidraw-mcp/dist/index.js"]
+    }
+  }
+}

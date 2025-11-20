@@ -78,19 +78,40 @@ export const convertMermaidToExcalidraw = async ({
 
     let ret;
     try {
+      // --- Log before parsing --- 
+      console.log("Attempting api.parseMermaidToExcalidraw...");
+      // ------------------------
       ret = await api.parseMermaidToExcalidraw(mermaidDefinition);
     } catch (err: any) {
+      // --- Log before retry --- 
+      console.log("First parse failed, attempting retry...");
+      // ------------------------
       ret = await api.parseMermaidToExcalidraw(
         mermaidDefinition.replace(/"/g, "'"),
       );
     }
     const { elements, files } = ret;
+
+    // --- Log the raw elements DIRECTLY from the parser result ---
+    console.log("Raw elements DIRECTLY from parseMermaidToExcalidraw result:", JSON.stringify(elements));
+    // -----------------------------------------------------------
+
     setError(null);
 
+    // --- Log BEFORE converting to Excalidraw elements ---
+    console.log("Elements before convertToExcalidrawElements:", JSON.stringify(elements));
+    // ---------------------------------------------------
+
+    const finalExcalidrawElements = convertToExcalidrawElements(elements, {
+      regenerateIds: true,
+    });
+
+    // --- Log AFTER converting to Excalidraw elements ---
+    console.log("Elements after convertToExcalidrawElements:", JSON.stringify(finalExcalidrawElements));
+    // --------------------------------------------------
+
     data.current = {
-      elements: convertToExcalidrawElements(elements, {
-        regenerateIds: true,
-      }),
+      elements: finalExcalidrawElements,
       files,
     };
 
@@ -115,6 +136,9 @@ export const convertMermaidToExcalidraw = async ({
     parent.style.background = "var(--default-bg-color)";
     canvasNode.replaceChildren(canvas);
   } catch (err: any) {
+    // --- Log if outer catch is hit --- 
+    console.error("Error caught in convertMermaidToExcalidraw outer catch:", err);
+    // ---------------------------------
     parent.style.background = "var(--default-bg-color)";
     if (mermaidDefinition) {
       setError(err);
