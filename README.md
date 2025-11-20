@@ -1,127 +1,213 @@
-<a href="https://excalidraw.com/" target="_blank" rel="noopener">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" alt="Excalidraw" srcset="https://excalidraw.nyc3.cdn.digitaloceanspaces.com/github/excalidraw_github_cover_2_dark.png" />
-    <img alt="Excalidraw" src="https://excalidraw.nyc3.cdn.digitaloceanspaces.com/github/excalidraw_github_cover_2.png" />
-  </picture>
-</a>
+# DiagramAI
 
-<h4 align="center">
-  <a href="https://excalidraw.com">Excalidraw Editor</a> |
-  <a href="https://plus.excalidraw.com/blog">Blog</a> |
-  <a href="https://docs.excalidraw.com">Documentation</a> |
-  <a href="https://plus.excalidraw.com">Excalidraw+</a>
-</h4>
-
-<div align="center">
-  <h2>
-    An open source virtual hand-drawn style whiteboard. </br>
-    Collaborative and end-to-end encrypted. </br>
-  <br />
-  </h2>
-</div>
-
-<br />
-<p align="center">
-  <a href="https://github.com/excalidraw/excalidraw/blob/master/LICENSE">
-    <img alt="Excalidraw is released under the MIT license." src="https://img.shields.io/badge/license-MIT-blue.svg"  />
-  </a>
-  <a href="https://www.npmjs.com/package/@excalidraw/excalidraw">
-    <img alt="npm downloads/month" src="https://img.shields.io/npm/dm/@excalidraw/excalidraw"  />
-  </a>
-  <a href="https://docs.excalidraw.com/docs/introduction/contributing">
-    <img alt="PRs welcome!" src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat"  />
-  </a>
-  <a href="https://discord.gg/UexuTaE">
-    <img alt="Chat on Discord" src="https://img.shields.io/discord/723672430744174682?color=738ad6&label=Chat%20on%20Discord&logo=discord&logoColor=ffffff&widge=false"/>
-  </a>
-  <a href="https://twitter.com/excalidraw">
-    <img alt="Follow Excalidraw on Twitter" src="https://img.shields.io/twitter/follow/excalidraw.svg?label=follow+@excalidraw&style=social&logo=twitter"/>
-  </a>
-</p>
-
-<div align="center">
-  <figure>
-    <a href="https://excalidraw.com" target="_blank" rel="noopener">
-      <img src="https://excalidraw.nyc3.cdn.digitaloceanspaces.com/github%2Fproduct_showcase.png" alt="Product showcase" />
-    </a>
-    <figcaption>
-      <p align="center">
-        Create beautiful hand-drawn like diagrams, wireframes, or whatever you like.
-      </p>
-    </figcaption>
-  </figure>
-</div>
+A local-only fork of [Excalidraw](https://excalidraw.com) with an MCP (Model Context Protocol) server for AI agent integration. Enables AI agents like Claude Code to generate and render diagrams directly in Excalidraw.
 
 ## Features
 
-The Excalidraw editor (npm package) supports:
+- **Local-first**: All data stored locally (localStorage + IndexedDB), no cloud dependencies
+- **MCP Server**: Exposes a `create_diagram` tool for AI agents
+- **Claude Code Integration**: Seamlessly generate diagrams from natural language
+- **No External Services**: Removed Firebase, Sentry, and collaboration features
 
-- 💯&nbsp;Free & open-source.
-- 🎨&nbsp;Infinite, canvas-based whiteboard.
-- ✍️&nbsp;Hand-drawn like style.
-- 🌓&nbsp;Dark mode.
-- 🏗️&nbsp;Customizable.
-- 📷&nbsp;Image support.
-- 😀&nbsp;Shape libraries support.
-- 👅&nbsp;Localization (i18n) support.
-- 🖼️&nbsp;Export to PNG, SVG & clipboard.
-- 💾&nbsp;Open format - export drawings as an `.excalidraw` json file.
-- ⚒️&nbsp;Wide range of tools - rectangle, circle, diamond, arrow, line, free-draw, eraser...
-- ➡️&nbsp;Arrow-binding & labeled arrows.
-- 🔙&nbsp;Undo / Redo.
-- 🔍&nbsp;Zoom and panning support.
+## Quick Start
 
-## Excalidraw.com
+### Prerequisites
 
-The app hosted at [excalidraw.com](https://excalidraw.com) is a minimal showcase of what you can build with Excalidraw. Its [source code](https://github.com/excalidraw/excalidraw/tree/master/excalidraw-app) is part of this repository as well, and the app features:
+- Node.js 18.0.0 - 22.x.x
+- Yarn (will be installed automatically)
 
-- 📡&nbsp;PWA support (works offline).
-- 🤼&nbsp;Real-time collaboration.
-- 🔒&nbsp;End-to-end encryption.
-- 💾&nbsp;Local-first support (autosaves to the browser).
-- 🔗&nbsp;Shareable links (export to a readonly link you can share with others).
-
-We'll be adding these features as drop-in plugins for the npm package in the future.
-
-## Quick start
-
-**Note:** following instructions are for installing the Excalidraw [npm package](https://www.npmjs.com/package/@excalidraw/excalidraw) when integrating Excalidraw into your own app. To run the repository locally for development, please refer to our [Development Guide](https://docs.excalidraw.com/docs/introduction/development).
-
-Use `npm` or `yarn` to install the package.
+### Installation
 
 ```bash
-npm install react react-dom @excalidraw/excalidraw
-# or
-yarn add react react-dom @excalidraw/excalidraw
+# Clone the repository
+git clone https://github.com/rockers-vin/diagramAI.git
+cd diagramAI/excalidraw
+
+# Install dependencies
+yarn install
+
+# Build the MCP server
+cd excalidraw-mcp
+npm install
+npm run build
+cd ..
+
+# Start the application
+yarn start
 ```
 
-Check out our [documentation](https://docs.excalidraw.com/docs/@excalidraw/excalidraw/installation) for more details!
+The app will be available at `http://localhost:3000`
 
-## Contributing
+## MCP Server Integration
 
-- Missing something or found a bug? [Report here](https://github.com/excalidraw/excalidraw/issues).
-- Want to contribute? Check out our [contribution guide](https://docs.excalidraw.com/docs/introduction/contributing) or let us know on [Discord](https://discord.gg/UexuTaE).
-- Want to help with translations? See the [translation guide](https://docs.excalidraw.com/docs/introduction/contributing#translating).
+The MCP server allows AI agents to create Excalidraw diagrams programmatically.
 
-## Integrations
+### For Claude Code
 
-- [VScode extension](https://marketplace.visualstudio.com/items?itemName=pomdtr.excalidraw-editor)
-- [npm package](https://www.npmjs.com/package/@excalidraw/excalidraw)
+Add to your Claude Code MCP configuration:
 
-## Who's integrating Excalidraw
+```bash
+# Using Claude Code CLI
+/mcp add excalidraw node /path/to/diagramAI/excalidraw/excalidraw-mcp/dist/index.js
+```
 
-[Google Cloud](https://googlecloudcheatsheet.withgoogle.com/architecture) • [Meta](https://meta.com/) • [CodeSandbox](https://codesandbox.io/) • [Obsidian Excalidraw](https://github.com/zsviczian/obsidian-excalidraw-plugin) • [Replit](https://replit.com/) • [Slite](https://slite.com/) • [Notion](https://notion.so/) • [HackerRank](https://www.hackerrank.com/) • and many others
+Or add to `~/.claude.json`:
 
-## Sponsors & support
+```json
+{
+  "mcpServers": {
+    "excalidraw": {
+      "command": "node",
+      "args": ["/path/to/diagramAI/excalidraw/excalidraw-mcp/dist/index.js"]
+    }
+  }
+}
+```
 
-If you like the project, you can become a sponsor at [Open Collective](https://opencollective.com/excalidraw) or use [Excalidraw+](https://plus.excalidraw.com/).
+### For Other AI Agents
 
-## Thank you for supporting Excalidraw
+The MCP server uses stdio transport and follows the [Model Context Protocol](https://modelcontextprotocol.io/) specification. Configure your agent to spawn:
 
-[<img src="https://opencollective.com/excalidraw/tiers/sponsors/0/avatar.svg?avatarHeight=120"/>](https://opencollective.com/excalidraw/tiers/sponsors/0/website) [<img src="https://opencollective.com/excalidraw/tiers/sponsors/1/avatar.svg?avatarHeight=120"/>](https://opencollective.com/excalidraw/tiers/sponsors/1/website) [<img src="https://opencollective.com/excalidraw/tiers/sponsors/2/avatar.svg?avatarHeight=120"/>](https://opencollective.com/excalidraw/tiers/sponsors/2/website) [<img src="https://opencollective.com/excalidraw/tiers/sponsors/3/avatar.svg?avatarHeight=120"/>](https://opencollective.com/excalidraw/tiers/sponsors/3/website) [<img src="https://opencollective.com/excalidraw/tiers/sponsors/4/avatar.svg?avatarHeight=120"/>](https://opencollective.com/excalidraw/tiers/sponsors/4/website) [<img src="https://opencollective.com/excalidraw/tiers/sponsors/5/avatar.svg?avatarHeight=120"/>](https://opencollective.com/excalidraw/tiers/sponsors/5/website) [<img src="https://opencollective.com/excalidraw/tiers/sponsors/6/avatar.svg?avatarHeight=120"/>](https://opencollective.com/excalidraw/tiers/sponsors/6/website) [<img src="https://opencollective.com/excalidraw/tiers/sponsors/7/avatar.svg?avatarHeight=120"/>](https://opencollective.com/excalidraw/tiers/sponsors/7/website) [<img src="https://opencollective.com/excalidraw/tiers/sponsors/8/avatar.svg?avatarHeight=120"/>](https://opencollective.com/excalidraw/tiers/sponsors/8/website) [<img src="https://opencollective.com/excalidraw/tiers/sponsors/9/avatar.svg?avatarHeight=120"/>](https://opencollective.com/excalidraw/tiers/sponsors/9/website) [<img src="https://opencollective.com/excalidraw/tiers/sponsors/10/avatar.svg?avatarHeight=120"/>](https://opencollective.com/excalidraw/tiers/sponsors/10/website)
+```bash
+node /path/to/diagramAI/excalidraw/excalidraw-mcp/dist/index.js
+```
 
-<a href="https://opencollective.com/excalidraw#category-CONTRIBUTE" target="_blank"><img src="https://opencollective.com/excalidraw/tiers/backers.svg?avatarHeight=32"/></a>
+Communication is via JSON-RPC over stdin/stdout.
 
-Last but not least, we're thankful to these companies for offering their services for free:
+### Available Tools
 
-[![Vercel](./.github/assets/vercel.svg)](https://vercel.com) [![Sentry](./.github/assets/sentry.svg)](https://sentry.io) [![Crowdin](./.github/assets/crowdin.svg)](https://crowdin.com)
+#### `create_diagram`
+
+Creates an Excalidraw diagram from JSON elements.
+
+**Input Schema:**
+```json
+{
+  "elements": [
+    {
+      "type": "rectangle",
+      "x": 100,
+      "y": 100,
+      "width": 200,
+      "height": 100,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "#a5d8ff"
+    },
+    {
+      "type": "text",
+      "x": 150,
+      "y": 130,
+      "text": "Hello World",
+      "fontSize": 20
+    }
+  ],
+  "filename": "my-diagram.excalidraw"
+}
+```
+
+**Output:**
+- Saves `.excalidraw` file to current directory
+- Opens browser with diagram loaded
+- Returns confirmation with file path
+
+### Element Types
+
+| Type | Description | Key Properties |
+|------|-------------|----------------|
+| `rectangle` | Rectangle shape | width, height, strokeColor, backgroundColor |
+| `ellipse` | Ellipse/circle | width, height |
+| `diamond` | Diamond shape | width, height |
+| `text` | Text element | text, fontSize, fontFamily |
+| `arrow` | Arrow connector | points, startArrowhead, endArrowhead |
+| `line` | Line connector | points |
+| `freedraw` | Freehand drawing | points |
+
+### Common Properties
+
+All elements support:
+- `x`, `y` - Position coordinates
+- `strokeColor` - Border color (hex)
+- `backgroundColor` - Fill color (hex or "transparent")
+- `strokeWidth` - Border width (1, 2, 4)
+- `opacity` - Transparency (0-100)
+- `angle` - Rotation in radians
+
+## Project Structure
+
+```
+excalidraw/
+├── excalidraw-app/       # Main application
+├── excalidraw-mcp/       # MCP server for AI agents
+├── excalidraw-ai-backend/# AI backend stub
+├── packages/
+│   ├── excalidraw/       # Core Excalidraw component
+│   ├── common/           # Shared utilities
+│   ├── element/          # Element types
+│   ├── math/             # Math utilities
+│   └── utils/            # General utilities
+└── CLAUDE.md             # Claude Code instructions
+```
+
+## Development
+
+### Commands
+
+```bash
+# Start development server
+yarn start
+
+# Run tests
+yarn test
+
+# Type checking
+yarn test:typecheck
+
+# Linting
+yarn test:code
+
+# Build for production
+yarn build
+```
+
+### Building the MCP Server
+
+```bash
+cd excalidraw-mcp
+npm run build    # Production build
+npm run dev      # Watch mode
+```
+
+## How It Works
+
+1. **AI Agent invokes `create_diagram`** with Excalidraw JSON elements
+2. **MCP Server**:
+   - Validates and normalizes elements
+   - Saves as `.excalidraw` file
+   - Starts temporary HTTP server (port 3020)
+   - Opens browser with `#json=` URL parameter
+3. **Excalidraw App** fetches diagram from server and renders it
+4. **User** can modify and export the diagram
+5. **Server** auto-shuts down after 60 seconds
+
+## Architecture Changes from Upstream
+
+This fork removes:
+- Firebase (real-time collaboration, storage)
+- Socket.io (WebSocket collaboration)
+- Sentry (error tracking)
+- Excalidraw+ (cloud features)
+- External analytics
+
+Retained:
+- Full Excalidraw drawing capabilities
+- Local storage persistence
+- Export/import functionality
+- PWA support
+
+## License
+
+MIT License - see [LICENSE](LICENSE)
+
+## Credits
+
+Based on [Excalidraw](https://github.com/excalidraw/excalidraw) by the Excalidraw team.
